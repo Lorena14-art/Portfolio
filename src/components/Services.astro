@@ -1,0 +1,110 @@
+---
+const services = [
+  {
+    title: "Research",
+    description: "Gather and organize information to support clear, well-informed project decisions.",
+    icon: "research",
+  },
+  {
+    title: "Quality Testing",
+    description: "Test features, check expected behavior, and identify issues across browsers and devices.",
+    icon: "testing",
+  },
+  {
+    title: "Front-End Development",
+    description: "Build responsive interfaces that turn designs and requirements into working experiences.",
+    icon: "code",
+  },
+  {
+    title: "Visual Graphics",
+    description: "Create engaging graphics for social media, branding, and promotional materials.",
+    icon: "graphics",
+  },
+  {
+    title: "Responsive Design",
+    description: "Adapt layouts to different screen sizes while keeping content clear and easy to use.",
+    icon: "responsive",
+  },
+  {
+    title: "UI & UX Design",
+    description: "Shape user flows and interface layouts with clarity and ease of use in mind.",
+    icon: "interface",
+  },
+  {
+    title: "Consultation",
+    description: "Discuss your goals, explore ideas, and find a practical direction for your project.",
+    icon: "consultation",
+  },
+];
+---
+
+<section id="services" class="services-section py-5">
+  <div class="row align-items-end g-4 mb-5">
+    <div class="col-lg-6">
+      <p class="services-eyebrow">Ways I can help</p>
+      <h2 class="display-5 mb-0">What Can I Do for You?</h2>
+    </div>
+    <div class="col-lg-6">
+      <p class="services-intro mb-0">
+        From early research to a polished digital experience, I can help bring your ideas to life.
+      </p>
+    </div>
+  </div>
+
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 services-grid">
+    {services.map((service, index) => (
+      <div class="col">
+        <article class="service-card h-100">
+          <span class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              {service.icon === "research" && (
+                <>
+                  <circle cx="10.8" cy="10.8" r="6.8" />
+                  <path d="m16 16 4.5 4.5" />
+                </>
+              )}
+              {service.icon === "testing" && (
+                <>
+                  <rect x="5" y="3.5" width="14" height="17" rx="2" />
+                  <path d="M9 3.5v2h6v-2M8.5 12l2.2 2.2 4.8-5M8.5 17h7" />
+                </>
+              )}
+              {service.icon === "code" && (
+                <>
+                  <path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18" />
+                </>
+              )}
+              {service.icon === "graphics" && (
+                <>
+                  <path d="m4 20 4.4-1L19 8.4a2.1 2.1 0 0 0-3-3L5.4 16 4 20zM14.5 7l3 3" />
+                  <path d="M4 20h5" />
+                </>
+              )}
+              {service.icon === "responsive" && (
+                <>
+                  <rect x="2.5" y="4" width="15" height="11" rx="1.5" />
+                  <path d="M7 19h6m-3-4v4" />
+                  <rect x="18.5" y="8" width="3.5" height="11" rx="1" />
+                </>
+              )}
+              {service.icon === "interface" && (
+                <>
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <path d="M3 9h18M7 6.5h.01M10 6.5h.01m2 6 5 5-2 .4-.9 2z" />
+                </>
+              )}
+              {service.icon === "consultation" && (
+                <>
+                  <path d="M4 5.5h12a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-5l-4 3v-3H4a3 3 0 0 1-3-3v-5a3 3 0 0 1 3-3z" />
+                  <path d="M8 9h7M8 12h5" />
+                </>
+              )}
+            </svg>
+          </span>
+          <h3>{service.title}</h3>
+          <p>{service.description}</p>
+        </article>
+      </div>
+    ))}
+  </div>
+</section>

@@ -14,7 +14,19 @@ const {
 <article class="project-card h-100">
   <div class="project-thumb">
     {image
-      ? <img src={image} alt={title} loading="lazy" />
+      ? (
+        <button
+          type="button"
+          class="project-thumb-button"
+          data-bs-toggle="modal"
+          data-bs-target="#projectImageModal"
+          data-title={title}
+          data-image={image}
+          aria-label={`Preview ${title} image`}
+        >
+          <img src={image} alt="" loading="lazy" />
+        </button>
+      )
       : <span class="project-placeholder">{title}</span>}
   </div>
 

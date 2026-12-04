@@ -30,18 +30,59 @@ const education = [
 <section id="education" class="py-5">
   <h2 class="display-5 mb-5">Education</h2>
 
-  <div class="timeline">
-    {education.map((item) => (
-      <article class="timeline-item">
-        <span class="badge text-bg-primary mb-2">{item.years}</span>
-        <h3 class="h5 mb-1">{item.degree}</h3>
-        <p class="mb-2 text-muted">
-          <strong>{item.school}</strong> · {item.location}
-        </p>
-        <ul class="mb-0">
-          {item.points.map((point) => <li>{point}</li>)}
+  <div class="row g-5 align-items-start">
+    <div class="col-lg-7">
+      <div class="timeline">
+        {education.map((item) => (
+          <article class="timeline-item">
+            <span class="badge text-bg-primary mb-2">{item.years}</span>
+            <h3 class="h5 mb-1">{item.degree}</h3>
+            <p class="mb-2 text-muted">
+              <strong>{item.school}</strong> · {item.location}
+            </p>
+            <ul class="mb-0">
+              {item.points.map((point) => <li>{point}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <aside class="col-lg-5">
+      <div class="education-focus">
+        <p class="education-focus-eyebrow">What I'm exploring</p>
+        <h3 class="h4 mb-4">Areas of Focus</h3>
+        <ul class="education-focus-list list-unstyled mb-0">
+          <li>
+            <span class="education-focus-index">01</span>
+            <div>
+              <h4 class="h6 mb-1">Graphic &amp; Visual Design</h4>
+              <p class="mb-0">Visual communication, branding, and digital content.</p>
+            </div>
+          </li>
+          <li>
+            <span class="education-focus-index">02</span>
+            <div>
+              <h4 class="h6 mb-1">Front-End Development</h4>
+              <p class="mb-0">Building responsive, user-friendly websites and applications.</p>
+            </div>
+          </li>
+          <li>
+            <span class="education-focus-index">03</span>
+            <div>
+              <h4 class="h6 mb-1">Research</h4>
+              <p class="mb-0">Using research to inform projects and communicate ideas clearly.</p>
+            </div>
+          </li>
+          <li>
+            <span class="education-focus-index">04</span>
+            <div>
+              <h4 class="h6 mb-1">AI &amp; Emerging Technology</h4>
+              <p class="mb-0">Exploring AI tools that support creative and development workflows.</p>
+            </div>
+          </li>
         </ul>
-      </article>
-    ))}
+      </div>
+    </aside>
   </div>
 </section>

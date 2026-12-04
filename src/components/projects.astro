@@ -68,6 +68,26 @@ const categories = [
       );
     })}
   </div>
+
+  <div
+    class="modal fade"
+    id="projectImageModal"
+    tabindex="-1"
+    aria-labelledby="projectImageModalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog project-preview-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="projectImageModalTitle"></h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img id="projectImageModalImg" class="img-fluid project-preview-image" alt="" />
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <script>
@@ -85,5 +105,22 @@ const categories = [
       button.setAttribute("aria-expanded", String(!expanded));
       button.textContent = expanded ? "See more" : "See less";
     });
+  });
+
+  const projectImageModal = document.getElementById("projectImageModal");
+  projectImageModal?.addEventListener("show.bs.modal", (event: any) => {
+    const trigger = event.relatedTarget as HTMLElement | null;
+    if (!trigger) return;
+
+    const title = trigger.dataset.title ?? "";
+    const image = trigger.dataset.image ?? "";
+    const modalTitle = document.getElementById("projectImageModalTitle");
+    const modalImage = document.getElementById("projectImageModalImg") as HTMLImageElement | null;
+
+    if (!modalTitle || !modalImage) return;
+
+    modalTitle.textContent = title;
+    modalImage.src = image;
+    modalImage.alt = `${title} project preview`;
   });
 </script>
