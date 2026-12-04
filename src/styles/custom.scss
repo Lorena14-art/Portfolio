@@ -679,17 +679,11 @@ body {
   letter-spacing: -0.02em;
 }
 
-.brand-mark {
-  display: grid;
-  width: 2.25rem;
-  height: 2.25rem;
-  place-items: center;
-  border-radius: 0.65rem;
-  background: $rich-black;
-  color: #fff;
-  font-family: $headings-font-family;
-  line-height: 1;
-  box-shadow: 0 8px 18px rgba($rich-black, 0.16);
+.brand-logo {
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: contain;
 }
 
 .nav-link {
