@@ -1,0 +1,98 @@
+---
+import { articles } from "../data/articles.js";
+---
+
+<section id="articles" class="py-5">
+  <p class="article-eyebrow">Writing & Articles</p>
+  <h2 class="display-5 mb-4">Words worth sharing</h2>
+
+  {articles.length > 0 ? (
+    <>
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {articles.map((article, index) => (
+          <div class="col">
+            <article class="article-card h-100">
+              {article.image && (
+                <div class="article-image">
+                  <img src={article.image} alt={article.imageAlt ?? ""} loading="lazy" />
+                </div>
+              )}
+              <div class="article-body p-4">
+                <div class="article-meta mb-3">
+                  {article.category && <span>{article.category}</span>}
+                  {article.date && <span>{article.date}</span>}
+                </div>
+                <h3 class="h4 mb-3">{article.title}</h3>
+                <p class="article-description mb-4">{article.subtitle}</p>
+                {article.tags?.length > 0 && (
+                  <ul class="list-unstyled d-flex flex-wrap gap-2 mb-4">
+                    {article.tags.map((tag) => <li class="badge text-bg-secondary">{tag}</li>)}
+                  </ul>
+                )}
+                {article.link && (
+                  article.content?.length > 0 ? (
+                    <button
+                      type="button"
+                      class="article-link article-read-button mt-auto"
+                      data-bs-toggle="modal"
+                      data-bs-target={`#article-modal-${index}`}
+                    >
+                      Read article
+                    </button>
+                  ) : (
+                    <a
+                      href={article.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="article-link mt-auto"
+                    >
+                      Read article <span aria-hidden="true">↗</span>
+                    </a>
+                  )
+                )}
+              </div>
+            </article>
+          </div>
+        ))}
+      </div>
+      {articles.map((article, index) => article.content?.length > 0 && (
+        <div
+          class="modal fade"
+          id={`article-modal-${index}`}
+          tabindex="-1"
+          aria-labelledby={`article-modal-title-${index}`}
+          aria-hidden="true"
+        >
+          <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h3 class="modal-title h5" id={`article-modal-title-${index}`}>{article.title}</h3>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body article-modal-body">
+                <p class="article-modal-subtitle">{article.subtitle}</p>
+                <div class="article-modal-content">
+                  {article.content.map((paragraph) => <p>{paragraph}</p>)}
+                </div>
+              </div>
+              {article.link && (
+                <div class="modal-footer">
+                  <a href={article.link} target="_blank" rel="noopener noreferrer" class="article-link">
+                    Read this article on Substack <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      ))}
+    </>
+  ) : (
+    <div class="article-empty-state">
+      <h3 class="h4 mb-2">A space for your next story</h3>
+      <p class="mb-0">
+        Add your writing and a link in <code>src/data/articles.js</code> to feature it here.
+      </p>
+    </div>
+  )}
+</section>
