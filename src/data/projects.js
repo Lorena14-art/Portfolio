@@ -1,12 +1,12 @@
 export const projects = [
   // ---------- Graphic Design ----------
   {
-    title: "Book Covers",
-    description: "A collection of book cover designs.",
+    title: "Book and Magazine Covers",
+    description: "A collection of book and magazine cover designs.",
     category: "graphic-design",
     image: "/assets/book_cover.jpg",
     link: "https://drive.google.com/drive/folders/1HW6A8ouoVC_ydW0iBOMjg7wy-Av452Qm?usp=sharing",
-    tags: ["Book Cover Design"],
+    tags: ["Book & Magazine Cover Design"],
   },
   {
     title: "Flyers",
